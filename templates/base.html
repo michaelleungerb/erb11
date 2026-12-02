@@ -13,8 +13,9 @@
     <!-- Custom -->
     <link rel="stylesheet" href={% static "css/style.css" %} />
     <link rel="stylesheet" href={% static "css/lightbox.min.css" %} />    
+    <link rel="icon" type="image/svg+xml" href={% static "img/favicons.svg" %}>
 
-    <title>Food Agent</title>
+    <title>Food Agent - {% block title %}{% endblock %} </title>
   </head>
   
   <body>
@@ -26,7 +27,8 @@
     <script src={% static "js/jquery-3.3.1.min.js" %}></script>
     <script src={% static "js/bootstrap.bundle.min.js" %}></script>
     <script src={% static "js/main.js" %}></script>
-    <script src={% static "js/lightbox.min.js" %}></script>    
+    <script src={% static "js/lightbox.min.js" %}></script>
+    <script src={% static "js/modal.js" %}></script>
   </body>
 
 </html>

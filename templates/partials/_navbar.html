@@ -8,29 +8,55 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
           <ul class="navbar-nav">
-            <li class="nav-item active mr-3">
+            <li {% if "/" == request.path %} class="nav-item active mr-3"
+             {% else %} class="nav-item mr-3" {% endif %} >
             {% comment %} fix index.html {% endcomment %}
               <a class="nav-link" href={% url "pages:index" %}>Home</a>
             </li>
-            <li class="nav-item mr-3">
-            {% comment %} fix listings.html {% endcomment %}
-              <a class="nav-link" href="listings.html">Restaurants</a>
+            
+            <li {% if "listings" in request.path %} class="nav-item active mr-3"
+             {% else %} class="nav-item mr-3" {% endif %} >
+              <a class="nav-link" href={% url "listings:index" %}>Restaurants</a>
             </li>
-            <li class="nav-item mr-3">
-            {% comment %} fix about.html {% endcomment %}
+            <li {% if "about" in request.path %} class="nav-item active mr-3"
+             {% else %} class="nav-item mr-3" {% endif %} >
               <a class="nav-link" href={% url "pages:about" %}>About</a>
             </li>
           </ul>
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item mr-3">
-            {% comment %} fix register.html {% endcomment %}
-              <a class="nav-link" href="register.html"><i class="fas fa-user-plus"></i> Register</a>
+<!--- after login --->
+          {% if user.is_authenticated %}
+         <ul class="navbar-nav ml-auto">
+            <!--- dashboard --->
+            <li {% if '/accounts/dashboard' in request.path %} class="nav-item active mr-3"
+              {% else %} class="nav-item mr-3" {% endif %} >           
+              <a class="nav-link" href="{% url 'accounts:dashboard' %}"><i class="fas fa-user-plus"></i> 
+              Welcome {{user.username}}</a>
             </li>
-            <li class="nav-item">
-            {% comment %} fix login.html {% endcomment %}
-              <a class="nav-link" href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <!--- logout --->
+            <li  class="nav-item mr-3" >           
+              <a class="nav-link" href="javascript:{document.getElementById('logout').submit()}"><i class="fas fa-user-plus"></i> 
+              Logout</a>
+              <form action="{% url 'accounts:logout' %}" method="POST" id="logout">
+                {% csrf_token %}
+                <input type='hidden'   />
+
+              </form>
             </li>
           </ul>
+
+          {% else %}
+<!--- before login --->
+          <ul class="navbar-nav ml-auto">
+            <li {% if '/accounts/register' in request.path %} class="nav-item active mr-3"
+              {% else %} class="nav-item mr-3" {% endif %} >           
+              <a class="nav-link" href="{% url 'accounts:register' %}"><i class="fas fa-user-plus"></i> Register</a>
+            </li>
+            <li {% if '/accounts/login' in request.path %} class="nav-item active mr-3"
+              {% else %} class="nav-item mr-3" {% endif %} >           
+              <a class="nav-link" href="{% url 'accounts:login' %}"><i class="fas fa-user-plus"></i> Login</a>
+            </li>
+          </ul>
+          {% endif %}
         </div>
       </div>
     </nav>
